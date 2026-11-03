@@ -1,0 +1,9 @@
+go 1.22
+
+use (
+	./go-niceclip-pkg
+	./go-niceclip-gateway
+	./go-niceclip-render
+	./go-niceclip-ingest
+	./go-niceclip-curator
+)

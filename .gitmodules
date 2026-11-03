@@ -1,0 +1,24 @@
+[submodule "flutter-niceclip-studio"]
+	path = flutter-niceclip-studio
+	url = https://github.com/PedroMarineli/flutter-niceclip-studio.git
+[submodule "go-niceclip-curator"]
+	path = go-niceclip-curator
+	url = https://github.com/PedroMarineli/go-niceclip-curator.git
+[submodule "go-niceclip-gateway"]
+	path = go-niceclip-gateway
+	url = https://github.com/PedroMarineli/go-niceclip-gateway.git
+[submodule "go-niceclip-ingest"]
+	path = go-niceclip-ingest
+	url = https://github.com/PedroMarineli/go-niceclip-ingest.git
+[submodule "go-niceclip-pkg"]
+	path = go-niceclip-pkg
+	url = https://github.com/PedroMarineli/go-niceclip-pkg.git
+[submodule "go-niceclip-render"]
+	path = go-niceclip-render
+	url = https://github.com/PedroMarineli/go-niceclip-render.git
+[submodule "infra-niceclip-platform"]
+	path = infra-niceclip-platform
+	url = https://github.com/PedroMarineli/infra-niceclip-platform.git
+[submodule "py-niceclip-ai"]
+	path = py-niceclip-ai
+	url = https://github.com/PedroMarineli/py-niceclip-ai.git
