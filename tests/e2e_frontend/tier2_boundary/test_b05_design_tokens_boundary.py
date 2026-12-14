@@ -5,9 +5,9 @@ class TestBoundary05DesignTokens(unittest.TestCase):
     """Tier 2 Boundary: Design Tokens Fallbacks & CSS Variable Scoping."""
 
     def test_css_variable_fallback_syntax(self):
-        """Verify CSS usage specifies dark luxury fallback values."""
-        sample_rule = "background: var(--bg-1, #121622);"
-        self.assertIn("var(--bg-1, #121622)", sample_rule)
+        """Verify CSS usage specifies carbon studio fallback values."""
+        sample_rule = "background: var(--bg-1, #101218);"
+        self.assertIn("var(--bg-1, #101218)", sample_rule)
 
     def test_high_contrast_accessibility_ratio(self):
         """Verify accent colors maintain sufficient luminance against obsidian background."""

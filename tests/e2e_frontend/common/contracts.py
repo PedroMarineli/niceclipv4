@@ -99,13 +99,13 @@ def apply_nudge(current_val: float, delta: float, min_val: float = 0.0) -> float
 
 
 # -----------------------------------------------------------------------------
-# FEAT_05: Dark Luxury Obsidian Design System Tokens
+# FEAT_05: Carbon NLE Studio Design System Tokens
 # -----------------------------------------------------------------------------
 DESIGN_TOKENS = {
-    "--bg-0": "#0B0D14",
-    "--bg-1": "#121622",
-    "--bg-2": "#192030",
-    "--bg-3": "#222B42",
+    "--bg-0": "#0A0B0F",
+    "--bg-1": "#101218",
+    "--bg-2": "#151821",
+    "--bg-3": "#1D212D",
     "--accent-indigo": "#6366F1",
     "--accent-violet": "#8B5CF6",
     "--accent-cyan": "#06B6D4",

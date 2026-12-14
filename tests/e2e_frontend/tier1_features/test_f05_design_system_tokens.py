@@ -6,11 +6,11 @@ class TestFeature05DesignSystemTokens(unittest.TestCase):
     """FEAT_05: Dark Luxury Obsidian Design System & Tokens."""
 
     def test_obsidian_palette_tokens_present(self):
-        """Verify core obsidian background surface tokens."""
-        self.assertEqual(DESIGN_TOKENS["--bg-0"], "#0B0D14")
-        self.assertEqual(DESIGN_TOKENS["--bg-1"], "#121622")
-        self.assertEqual(DESIGN_TOKENS["--bg-2"], "#192030")
-        self.assertEqual(DESIGN_TOKENS["--bg-3"], "#222B42")
+        """Verify core carbon NLE background surface tokens."""
+        self.assertEqual(DESIGN_TOKENS["--bg-0"], "#0A0B0F")
+        self.assertEqual(DESIGN_TOKENS["--bg-1"], "#101218")
+        self.assertEqual(DESIGN_TOKENS["--bg-2"], "#151821")
+        self.assertEqual(DESIGN_TOKENS["--bg-3"], "#1D212D")
 
     def test_accent_color_tokens_present(self):
         """Verify high-contrast luxury accent color tokens."""
@@ -27,10 +27,10 @@ class TestFeature05DesignSystemTokens(unittest.TestCase):
         """Verify CSSValidator detects presence of tokens in CSS sheet."""
         sample_css = """
         :root {
-            --bg-0: #0B0D14;
-            --bg-1: #121622;
-            --bg-2: #192030;
-            --bg-3: #222B42;
+            --bg-0: #0A0B0F;
+            --bg-1: #101218;
+            --bg-2: #151821;
+            --bg-3: #1D212D;
             --accent-indigo: #6366F1;
             --accent-violet: #8B5CF6;
             --accent-cyan: #06B6D4;

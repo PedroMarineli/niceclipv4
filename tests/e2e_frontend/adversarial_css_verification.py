@@ -100,9 +100,9 @@ def test_tokens(content):
     print(f"[INFO] Found {len(var_defs)} CSS variables defined in :root")
 
     required_exact = {
-        "--bg-0": "#0B0D14",
-        "--bg-1": "#121622",
-        "--bg-2": "#181E30",
+        "--bg-0": "#0A0B0F",
+        "--bg-1": "#101218",
+        "--bg-2": "#151821",
         "--border-subtle": "rgba(255, 255, 255, 0.08)",
     }
 
@@ -127,10 +127,10 @@ def test_tokens(content):
 
     # Check contracts DESIGN_TOKENS
     contracts_tokens = {
-        "--bg-0": "#0B0D14",
-        "--bg-1": "#121622",
-        "--bg-2": "#192030", # contracts says #192030, app.css has #181E30
-        "--bg-3": "#222B42", # contracts says #222B42, app.css has #222A42
+        "--bg-0": "#0A0B0F",
+        "--bg-1": "#101218",
+        "--bg-2": "#151821",
+        "--bg-3": "#1D212D",
         "--accent-indigo": "#6366F1",
         "--accent-violet": "#8B5CF6",
         "--accent-cyan": "#06B6D4",
