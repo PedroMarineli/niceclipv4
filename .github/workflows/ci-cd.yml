@@ -1,0 +1,173 @@
+name: NiceClip CI/CD Pipeline
+
+on:
+  push:
+    branches: [main, master]
+    tags: ["v*"]
+  pull_request:
+    branches: [main, master]
+
+permissions:
+  contents: read
+  packages: write
+  security-events: write
+
+env:
+  REGISTRY: ghcr.io
+
+jobs:
+  # ===========================================================================
+  # 1. Go Workspace: Vet & Unit Tests
+  # ===========================================================================
+  go-test:
+    name: Go Vet & Test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Go 1.22
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+          cache: true
+
+      - name: Go vet & test across go.work modules
+        run: |
+          for mod in go-niceclip-pkg go-niceclip-gateway go-niceclip-render go-niceclip-ingest go-niceclip-curator; do
+            echo "=== Testing $mod ==="
+            (cd "$mod" && go vet ./... && go test -race -v ./...)
+          done
+
+  # ===========================================================================
+  # 2. Python AI Worker: Syntax & Lint
+  # ===========================================================================
+  python-lint:
+    name: Python Lint (py-niceclip-ai)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Compile check & Ruff lint
+        run: |
+          python -m py_compile py-niceclip-ai/*.py
+          pip install --no-cache-dir ruff
+          ruff check py-niceclip-ai/
+
+  # ===========================================================================
+  # 3. Helm Chart: Lint, Template & Kubernetes Schema Validation
+  # ===========================================================================
+  helm-validate:
+    name: Helm Lint & Kubeconform
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Helm
+        uses: azure/setup-helm@v4
+
+      - name: Helm lint & template render
+        run: |
+          helm lint infra-niceclip-platform/helm/niceclip-v4
+          helm template niceclip infra-niceclip-platform/helm/niceclip-v4 \
+            --set ingress.enabled=true > rendered-manifests.yaml
+
+      - name: Validate Kubernetes manifests with kubeconform
+        run: |
+          curl -fsSL https://github.com/yannh/kubeconform/releases/latest/download/kubeconform-linux-amd64.tar.gz | tar xz
+          ./kubeconform -summary -ignore-missing-schemas -strict rendered-manifests.yaml
+
+  # ===========================================================================
+  # 4. Docker Build, Trivy Vulnerability Scan & Push to GHCR
+  # ===========================================================================
+  docker-build-scan:
+    name: Build & Scan (${{ matrix.service }})
+    runs-on: ubuntu-latest
+    needs: [go-test, python-lint, helm-validate]
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - service: go-niceclip-gateway
+            context: .
+            dockerfile: go-niceclip-gateway/Dockerfile
+          - service: go-niceclip-render
+            context: .
+            dockerfile: go-niceclip-render/Dockerfile
+          - service: go-niceclip-ingest
+            context: .
+            dockerfile: go-niceclip-ingest/Dockerfile
+          - service: go-niceclip-curator
+            context: .
+            dockerfile: go-niceclip-curator/Dockerfile
+          - service: py-niceclip-ai
+            context: ./py-niceclip-ai
+            dockerfile: py-niceclip-ai/Dockerfile
+          - service: flutter-niceclip-studio
+            context: ./flutter-niceclip-studio
+            dockerfile: flutter-niceclip-studio/Dockerfile
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GitHub Container Registry
+        if: github.event_name != 'pull_request'
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract Docker metadata
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.REGISTRY }}/${{ github.repository_owner }}/${{ matrix.service }}
+          tags: |
+            type=sha,prefix=sha-
+            type=ref,event=branch
+            type=semver,pattern={{version}}
+
+      - name: Build image (local load for Trivy scan)
+        uses: docker/build-push-action@v6
+        with:
+          context: ${{ matrix.context }}
+          file: ${{ matrix.dockerfile }}
+          load: true
+          push: false
+          tags: ${{ env.REGISTRY }}/${{ github.repository_owner }}/${{ matrix.service }}:ci-scan
+          cache-from: type=gha,scope=${{ matrix.service }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.service }}
+
+      - name: Run Trivy vulnerability scanner
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: ${{ env.REGISTRY }}/${{ github.repository_owner }}/${{ matrix.service }}:ci-scan
+          format: table
+          exit-code: "0"
+          ignore-unfixed: true
+          vuln-type: os,library
+          severity: CRITICAL,HIGH
+
+      - name: Push image to GHCR
+        if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master' || startsWith(github.ref, 'refs/tags/v'))
+        uses: docker/build-push-action@v6
+        with:
+          context: ${{ matrix.context }}
+          file: ${{ matrix.dockerfile }}
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha,scope=${{ matrix.service }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.service }}
