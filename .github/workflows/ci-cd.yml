@@ -174,7 +174,7 @@ jobs:
         with:
           image-ref: ${{ steps.image.outputs.name }}:ci-scan
           format: table
-          exit-code: "0"
+          exit-code: "1"
           ignore-unfixed: true
           vuln-type: os,library
           severity: CRITICAL,HIGH
