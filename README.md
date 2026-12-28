@@ -1,5 +1,15 @@
 # NiceClip Studio v4 · Workspace & Submodules
 
+[![CI/CD](https://github.com/PedroMarineli/niceclipv4/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/PedroMarineli/niceclipv4/actions/workflows/ci-cd.yml) [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE) [![Go](https://img.shields.io/badge/Go-services-00ADD8?logo=go&logoColor=white)](https://github.com/PedroMarineli/go-niceclip-gateway) [![Kubernetes](https://img.shields.io/badge/Kubernetes-Helm-326CE5?logo=kubernetes&logoColor=white)](infra-niceclip-platform/helm/niceclip-v4) [![Docker](https://img.shields.io/badge/Docker-GHCR-2496ED?logo=docker&logoColor=white)](https://github.com/PedroMarineli?tab=packages)  #
+
+## DevOps highlights 
+
+- **Kubernetes & Helm:** chart em `infra-niceclip-platform/helm/niceclip-v4` com KEDA ScaledObjects para autoscaling dos workers por fila.
+- **CI/CD (GitHub Actions):** testes Go em matrix, Python, Flutter analyze e Helm lint/template em um único workflow.
+- **Container security:** build Docker em matrix de 6 imagens, scan Trivy bloqueante para CRITICAL/HIGH e publicação no GHCR.
+- **Observability:** métricas Prometheus (`/metrics`) e dashboards Grafana provisionados.
+- **Local-first:** stack completa sobe com Docker Compose a partir do repo de infra.
+
 Orquestrador e workspace de microsserviços do **NiceClip Studio v4**.
 
 Este repositório centraliza os submódulos Git dos 8 microsserviços do ecossistema NiceClip, os testes de integração/E2E e o arquivo de workspace Go (`go.work`).
@@ -10,14 +20,14 @@ Este repositório centraliza os submódulos Git dos 8 microsserviços do ecossis
 
 | Submódulo | Descrição | Tecnologia |
 | :--- | :--- | :--- |
-| **`flutter-niceclip-studio`** | Frontend Web Creator Suite (ES Modules, Nginx, SPA 9:16) | Vanilla ES Modules / CSS3 |
-| **`go-niceclip-gateway`** | API Gateway REST (35 endpoints), HTTP 206 Streaming e Hub WebSocket | Go 1.22 |
-| **`go-niceclip-curator`** | Motor de pontuação viral, NMS, detecção multimodal e integração LLM | Go 1.22 / Ollama |
-| **`go-niceclip-ingest`** | Downloader yt-dlp, cache SHA256, extração de áudio 16kHz e RMS | Go 1.22 / yt-dlp |
-| **`go-niceclip-pkg`** | Modelos compartilhados, pool Postgres e cliente Redis | Go 1.22 / pgx / redis |
-| **`go-niceclip-render`** | Pipeline FFmpeg GPU/CPU, legendas karaokê (.ass) e corte 9:16 | Go 1.22 / FFmpeg |
-| **`infra-niceclip-platform`** | Docker Compose, Postgres 16, Redis 7 e volumes de dados | Docker / Compose |
-| **`py-niceclip-ai`** | Transcrição Faster-Whisper, VAD e enquadramento de Facecam | Python 3.10 / OpenCV |
+| [**`flutter-niceclip-studio`**](https://github.com/PedroMarineli/flutter-niceclip-studio) | Frontend Web Creator Suite (ES Modules, Nginx, SPA 9:16) | Vanilla ES Modules / CSS3 |
+| [**`go-niceclip-gateway`**](https://github.com/PedroMarineli/go-niceclip-gateway) | API Gateway REST (35 endpoints), HTTP 206 Streaming e Hub WebSocket | Go 1.22 |
+| [**`go-niceclip-curator`**](https://github.com/PedroMarineli/go-niceclip-curator) | Motor de pontuação viral, NMS, detecção multimodal e integração LLM | Go 1.22 / Ollama |
+| [**`go-niceclip-ingest`**](https://github.com/PedroMarineli/go-niceclip-ingest) | Downloader yt-dlp, cache SHA256, extração de áudio 16kHz e RMS | Go 1.22 / yt-dlp |
+| [**`go-niceclip-pkg`**](https://github.com/PedroMarineli/go-niceclip-pkg) | Modelos compartilhados, pool Postgres e cliente Redis | Go 1.22 / pgx / redis |
+| [**`go-niceclip-render`**](https://github.com/PedroMarineli/go-niceclip-render) | Pipeline FFmpeg GPU/CPU, legendas karaokê (.ass) e corte 9:16 | Go 1.22 / FFmpeg |
+| [**`infra-niceclip-platform`**](https://github.com/PedroMarineli/infra-niceclip-platform) | Docker Compose, Postgres 16, Redis 7 e volumes de dados | Docker / Compose |
+| [**`py-niceclip-ai`**](https://github.com/PedroMarineli/py-niceclip-ai) | Transcrição Faster-Whisper, VAD e enquadramento de Facecam | Python 3.10 / OpenCV |
 
 ---
 
